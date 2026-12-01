@@ -10,7 +10,7 @@ assegnando un punteggio di rischio (0-100) su tre livelli: rete, identità del m
 ## Stato
 - [x] Server FastAPI di base
 - [x] Validazione dei dati in ingresso (Pydantic)
-- [ ] Verifica del Codice Fiscale con carattere di controllo
+- [x] Verifica del Codice Fiscale con carattere di controllo
 - [ ] Controlli di rete (Tor / VPN / ASN)
 - [ ] Analisi del testo e punteggio di rischio
 - [ ] Database e impronta SHA-256
