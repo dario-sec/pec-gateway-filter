@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from typing import Literal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
+from codice_fiscale import cf_valido
 
 app = FastAPI()
 
@@ -15,11 +16,19 @@ def risposta(messaggio_id: int):
 class Messaggio(BaseModel):
     nome: str = Field(min_length=1, max_length=50)
     cognome: str = Field(min_length=1, max_length=50)
-    codice_fiscale: str = Field(min_length=16, max_length=16)
+    codice_fiscale: str = Field(max_length=32)
     email: str
     oggetto: str = Field(min_length=1, max_length=200)
     testo: str = Field(min_length=1, max_length=5000)
     origine_rete: Literal["residenziale_it", "cloud_estero", "tor"]
+
+    @field_validator("codice_fiscale")
+    @classmethod
+    def controlla_codice_fiscale(cls, valore: str) -> str:
+        if not cf_valido(valore):
+            raise ValueError("Codice Fiscale non valido.")
+        return valore.strip().upper()
+
 
 @app.post("/invia")
 def analisi(messaggio: Messaggio):
