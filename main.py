@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from typing import Literal
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, EmailStr
 from codice_fiscale import cf_valido
 
 app = FastAPI()
@@ -17,7 +17,7 @@ class Messaggio(BaseModel):
     nome: str = Field(min_length=1, max_length=50)
     cognome: str = Field(min_length=1, max_length=50)
     codice_fiscale: str = Field(max_length=32)
-    email: str
+    email: EmailStr
     oggetto: str = Field(min_length=1, max_length=200)
     testo: str = Field(min_length=1, max_length=5000)
     origine_rete: Literal["residenziale_it", "cloud_estero", "tor"]
@@ -32,4 +32,4 @@ class Messaggio(BaseModel):
 
 @app.post("/invia")
 def analisi(messaggio: Messaggio):
-    return {"stato": "ricevuto", "mittente": f"{messaggio.nome} {messaggio.cognome}", "origine": messaggio.origine_rete}
+    return {"stato": "ricevuto", "mittente": f"{messaggio.nome} {messaggio.cognome}", "origine": messaggio.origine_rete, "email": messaggio.email}
